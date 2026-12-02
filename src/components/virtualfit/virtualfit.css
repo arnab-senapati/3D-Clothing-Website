@@ -1,0 +1,756 @@
+#sec-virtualfit {
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --MH: min(78vh, 62vw);
+  --CW: 220px;
+  --room: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261104_080623_c94c85a3-23d5-4a0c-afff-41be1b5b8191.png&w=2400&q=85");
+  --model: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261104_080717_e02cb856-b812-4c9b-9b86-8a741c7f65eb.png&w=2688&q=85");
+  --garm: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261104_080719_f5a4cca2-cf42-4957-ab3b-ddec34d2b71a.png&w=2048&q=85");
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  background: #e9e4dc;
+  color: #fff;
+  font-family: var(--sans);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 767px) {
+  #sec-virtualfit {
+    --MH: min(62vh, 128vw);
+  }
+}
+
+@media (pointer: fine) {
+  #sec-virtualfit,
+  #sec-virtualfit button {
+    cursor: none;
+  }
+}
+
+#sec-virtualfit .room {
+  position: absolute;
+  inset: -3%;
+  background: var(--room) center / cover no-repeat;
+  filter: blur(2.5px) saturate(1.05);
+  transform: scale(1.08);
+  will-change: transform;
+}
+
+#sec-virtualfit .room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(255, 252, 246, 0.1), rgba(40, 30, 20, 0.16));
+}
+
+#sec-virtualfit .ghost {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(50% - var(--MH) * 0.42);
+  transform: translate(-50%, 0);
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: calc(var(--MH) * 0.42);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.3);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+#sec-virtualfit .ghost span {
+  display: inline-block;
+  will-change: transform;
+}
+
+#sec-virtualfit .glass {
+  background: linear-gradient(155deg, rgba(250, 248, 245, 0.3), rgba(150, 144, 136, 0.2) 48%, rgba(205, 200, 192, 0.24));
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px -24px rgba(40, 30, 20, 0.45);
+}
+
+#sec-virtualfit .vf-site-nav {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  width: min(1320px, calc(100vw - 28px));
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#sec-virtualfit .vf-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #151413;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#sec-virtualfit .vf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#sec-virtualfit .vf-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+#sec-virtualfit .vf-nav-link {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(21, 20, 19, 0.78);
+  white-space: nowrap;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+#sec-virtualfit .vf-nav-link:hover,
+#sec-virtualfit .vf-nav-link.is-active {
+  background: rgba(255, 255, 255, 0.88);
+  color: #111;
+}
+
+#sec-virtualfit .vf-menu-toggle {
+  display: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #151413;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+#sec-virtualfit .vf-mobile-drawer {
+  display: none;
+}
+
+@media (pointer: fine) {
+  #sec-virtualfit .vf-site-nav a,
+  #sec-virtualfit .vf-site-nav button {
+    cursor: pointer;
+  }
+}
+
+#sec-virtualfit .tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 74px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 999px;
+  gap: 2px;
+  max-width: calc(100vw - 24px);
+}
+
+#sec-virtualfit .tabs .pill {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.6s var(--ease), width 0.6s var(--ease);
+  pointer-events: none;
+}
+
+#sec-virtualfit .tabs button {
+  position: relative;
+  z-index: 1;
+  height: 38px;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(30, 30, 32, 0.72);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
+}
+
+#sec-virtualfit .tabs button.is-on {
+  color: #111;
+}
+
+#sec-virtualfit .rail {
+  position: absolute;
+  left: max(18px, 1.8vw);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 10px;
+  border-radius: 999px;
+}
+
+#sec-virtualfit .rail button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(30, 30, 32, 0.8);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+#sec-virtualfit .rail button svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+#sec-virtualfit .rail button:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+#sec-virtualfit .rail button.is-on {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+}
+
+#sec-virtualfit .stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+
+#sec-virtualfit .arc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+#sec-virtualfit .card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--CW);
+  height: calc(var(--CW) * 1.42);
+  margin-left: calc(var(--CW) * -0.5);
+  margin-top: calc(var(--CW) * -0.71);
+  border-radius: 22px;
+  overflow: hidden;
+  will-change: transform, opacity, filter;
+}
+
+#sec-virtualfit .card .g {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 5%;
+  height: 66%;
+  background-image: var(--garm);
+  background-size: 320% 212.5%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 14px 14px rgba(40, 30, 20, 0.22));
+  pointer-events: none;
+}
+
+#sec-virtualfit .card .nm {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 17%;
+  text-align: center;
+  font-weight: 500;
+  font-size: calc(var(--CW) * 0.068);
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+#sec-virtualfit .card .pr {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 7%;
+  text-align: center;
+  font-weight: 700;
+  font-size: calc(var(--CW) * 0.095);
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+#sec-virtualfit .card .sheen {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+@keyframes vf-sheen {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+#sec-virtualfit .card.is-sheen .sheen {
+  animation: vf-sheen 1s var(--ease);
+}
+
+#sec-virtualfit .model {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: var(--MH);
+  aspect-ratio: 524 / 1360;
+  z-index: 50;
+  pointer-events: none;
+}
+
+#sec-virtualfit .fig {
+  position: absolute;
+  inset: 0;
+  background-image: var(--model);
+  background-size: 513% 111.76%;
+  background-position-y: 100%;
+  background-repeat: no-repeat;
+  will-change: clip-path, transform;
+}
+
+#sec-virtualfit #mNext {
+  clip-path: inset(0 0 100% 0);
+}
+
+#sec-virtualfit .model .grid {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, 0.22) 5px 6px);
+  mix-blend-mode: screen;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+#sec-virtualfit .model .scan {
+  position: absolute;
+  left: -14%;
+  width: 128%;
+  top: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff 18%, #fff 82%, transparent);
+  box-shadow: 0 0 18px 4px rgba(255, 255, 255, 0.75), 0 0 60px 10px rgba(190, 225, 255, 0.45);
+  opacity: 0;
+  transform: scaleX(0.2);
+  pointer-events: none;
+}
+
+#sec-virtualfit .model .scan::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 100%;
+  height: calc(var(--MH) * 0.12);
+  background: linear-gradient(to top, rgba(220, 238, 255, 0.32), transparent);
+}
+
+#sec-virtualfit .arr {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  color: #222;
+  transition: transform 0.25s var(--ease);
+}
+
+#sec-virtualfit .arr:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+#sec-virtualfit .arr svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+#sec-virtualfit .arr.prev {
+  left: calc(max(18px, 1.8vw) + 76px);
+}
+
+#sec-virtualfit .arr.next {
+  right: max(18px, 1.8vw);
+}
+
+#sec-virtualfit .buy {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 4.6vh;
+  z-index: 60;
+  width: min(640px, 100vw - 32px);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 22px 12px 12px;
+  border-radius: 24px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+#sec-virtualfit .buy-thumb {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+#sec-virtualfit .buy-thumb .g {
+  position: absolute;
+  inset: 6px;
+  background-image: var(--garm);
+  background-size: 320% 212.5%;
+  background-repeat: no-repeat;
+}
+
+#sec-virtualfit .buy-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#sec-virtualfit .ln {
+  position: relative;
+  height: 1.15em;
+  overflow: hidden;
+}
+
+#sec-virtualfit .ln span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#sec-virtualfit .ln span.old {
+  position: absolute;
+  inset: 0;
+}
+
+#sec-virtualfit .buy-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+#sec-virtualfit .buy-price {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 4px;
+  line-height: 1.15;
+}
+
+#sec-virtualfit .buy-sizes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+#sec-virtualfit .buy-lbl {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.85;
+  margin-right: 4px;
+}
+
+#sec-virtualfit .buy-sizes button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+#sec-virtualfit .buy-sizes button.is-on {
+  background: #fff;
+  color: #111;
+}
+
+#sec-virtualfit .buy-sizes button:active {
+  transform: scale(0.9);
+}
+
+#sec-virtualfit .buy-colors {
+  flex: 0 0 auto;
+  min-width: 118px;
+}
+
+#sec-virtualfit .buy-clbl {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.9;
+  line-height: 1.15;
+  margin-bottom: 7px;
+}
+
+#sec-virtualfit .dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#sec-virtualfit .dots button {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transition: box-shadow 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+#sec-virtualfit .dots button.is-on {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 0 4px rgba(0, 0, 0, 0.12);
+}
+
+#sec-virtualfit .cur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  z-index: 100;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+  will-change: transform;
+}
+
+#sec-virtualfit .cur.is-on {
+  opacity: 1;
+}
+
+#sec-virtualfit .cur-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.5s var(--ease), background 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+
+#sec-virtualfit .cur-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+
+#sec-virtualfit .cur-txt {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+}
+
+#sec-virtualfit .cur-try {
+  color: #111;
+}
+
+#sec-virtualfit .cur-drag {
+  color: #fff;
+}
+
+#sec-virtualfit .cur.is-try .cur-ring {
+  transform: scale(1.5);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+#sec-virtualfit .cur.is-try .cur-dot {
+  opacity: 0;
+  transform: scale(0);
+}
+
+#sec-virtualfit .cur.is-try .cur-try {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#sec-virtualfit .cur.is-drag .cur-ring {
+  transform: scale(1.2);
+}
+
+#sec-virtualfit .cur.is-drag .cur-dot {
+  opacity: 0;
+  transform: scale(0);
+}
+
+#sec-virtualfit .cur.is-drag .cur-drag {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#sec-virtualfit .cur.is-btn .cur-ring {
+  transform: scale(0.6);
+}
+
+#sec-virtualfit .cur.is-down .cur-ring {
+  transform: scale(1.05);
+}
+
+@media (pointer: coarse) {
+  #sec-virtualfit .cur {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  #sec-virtualfit .vf-nav-links {
+    display: none;
+  }
+  #sec-virtualfit .vf-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #sec-virtualfit .vf-mobile-drawer.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(440px, calc(100vw - 24px));
+    padding: 12px;
+    border-radius: 20px;
+    z-index: 40;
+  }
+  #sec-virtualfit .vf-mobile-drawer .vf-nav-link {
+    text-align: center;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.42);
+  }
+}
+
+@media (max-width: 767px) {
+  #sec-virtualfit .vf-site-nav {
+    top: 10px;
+    height: 44px;
+    padding: 0 14px;
+  }
+  #sec-virtualfit .tabs {
+    top: 62px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #sec-virtualfit .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  #sec-virtualfit .tabs button {
+    height: 32px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  #sec-virtualfit .tabs .pill {
+    height: 32px;
+  }
+  #sec-virtualfit .rail {
+    top: auto;
+    transform: none;
+    left: 10px;
+    bottom: calc(4.6vh + 150px);
+    padding: 6px;
+    gap: 6px;
+  }
+  #sec-virtualfit .rail button {
+    width: 34px;
+    height: 34px;
+  }
+  #sec-virtualfit .rail button svg {
+    width: 17px;
+    height: 17px;
+  }
+  #sec-virtualfit .arr {
+    display: none;
+  }
+  #sec-virtualfit .buy {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 10px 14px;
+  }
+  #sec-virtualfit .buy-thumb {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+  #sec-virtualfit .buy-colors {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sec-virtualfit .card .sheen {
+    display: none;
+  }
+  #sec-virtualfit .tabs .pill,
+  #sec-virtualfit .cur-ring,
+  #sec-virtualfit .cur-dot,
+  #sec-virtualfit .cur-txt {
+    transition: none;
+  }
+}

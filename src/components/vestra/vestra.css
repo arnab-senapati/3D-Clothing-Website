@@ -1,0 +1,572 @@
+#sec-vestra {
+  --vs-bg: #DEE4E8;
+  --vs-nav: #F5F7F8;
+  --vs-ink: #18222D;
+  --vs-muted: #56616A;
+  --vs-white: #FFFFFF;
+  --vs-nav-border: rgba(24, 34, 45, 0.06);
+  --vs-dash-idle: rgba(24, 34, 45, 0.22);
+  --vs-track: rgba(24, 34, 45, 0.1);
+  --vs-u: min(calc(100vw / 1440), calc(100vh / 900));
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--vs-bg);
+  color: var(--vs-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Plates */
+#sec-vestra .vs-plates {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2048px;
+  height: 1360px;
+  transform-origin: top left;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#sec-vestra .vs-plate {
+  position: absolute;
+  inset: 0;
+  width: 2048px;
+  height: 1360px;
+  display: block;
+  object-fit: cover;
+  opacity: 0;
+}
+
+#sec-vestra .vs-plate-base {
+  opacity: 1;
+  z-index: 0;
+}
+
+#sec-vestra .vs-plate-wear.on {
+  opacity: 1;
+}
+
+/* Top nav */
+#sec-vestra .vs-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(calc(44 * var(--vs-u)), 40px);
+  background: var(--vs-nav);
+  border-bottom: 1px solid var(--vs-nav-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(calc(19 * var(--vs-u)), 14px);
+  z-index: 5;
+}
+
+#sec-vestra .vs-collections {
+  display: inline-flex;
+  align-items: center;
+  gap: max(calc(8 * var(--vs-u)), 6px);
+  font-size: max(calc(14.5 * var(--vs-u)), 13px);
+  letter-spacing: -0.005em;
+  color: var(--vs-ink);
+}
+
+#sec-vestra .vs-collections svg {
+  width: calc(10 * var(--vs-u));
+  min-width: 9px;
+  height: auto;
+}
+
+#sec-vestra .vs-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: max(calc(19.5 * var(--vs-u)), 17px);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--vs-ink);
+}
+
+#sec-vestra .vs-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: max(calc(26 * var(--vs-u)), 18px);
+}
+
+#sec-vestra .vs-icon-btn {
+  position: relative;
+  width: max(calc(22 * var(--vs-u)), 20px);
+  height: max(calc(22 * var(--vs-u)), 20px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sec-vestra .vs-icon-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+#sec-vestra .vs-badge {
+  position: absolute;
+  right: calc(-9 * var(--vs-u));
+  top: calc(-8 * var(--vs-u));
+  width: max(calc(15 * var(--vs-u)), 14px);
+  height: max(calc(15 * var(--vs-u)), 14px);
+  border-radius: 50%;
+  background: var(--vs-ink);
+  color: var(--vs-white);
+  font-size: max(calc(9.5 * var(--vs-u)), 9px);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1.5px var(--vs-nav);
+}
+
+/* Left copy column */
+#sec-vestra .vs-copy {
+  position: absolute;
+  left: calc(42 * var(--vs-u));
+  top: calc(50% - 183 * var(--vs-u));
+  z-index: 3;
+}
+
+#sec-vestra .vs-eyebrow {
+  font-size: calc(11.4 * var(--vs-u));
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vs-muted);
+  line-height: 1;
+}
+
+#sec-vestra .vs-title-mask {
+  overflow: hidden;
+  position: relative;
+  margin-top: calc(16 * var(--vs-u));
+}
+
+#sec-vestra .vs-title {
+  font-size: calc(55.7 * var(--vs-u));
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  white-space: nowrap;
+  color: var(--vs-ink);
+}
+
+#sec-vestra .vs-price-mask {
+  overflow: hidden;
+  position: relative;
+  margin-top: calc(12 * var(--vs-u));
+}
+
+#sec-vestra .vs-price {
+  font-size: calc(26.5 * var(--vs-u));
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--vs-ink);
+}
+
+#sec-vestra .vs-line-span {
+  display: block;
+}
+
+#sec-vestra .vs-line-exit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+#sec-vestra .vs-shop-btn {
+  margin-top: calc(26 * var(--vs-u));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--vs-u));
+  height: calc(42 * var(--vs-u));
+  padding: 0 calc(20 * var(--vs-u));
+  border: 1px solid var(--vs-ink);
+  font-size: calc(14.5 * var(--vs-u));
+  font-weight: 400;
+  color: var(--vs-ink);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#sec-vestra .vs-shop-btn:hover {
+  background: var(--vs-ink);
+  color: var(--vs-white);
+}
+
+#sec-vestra .vs-shop-btn svg {
+  width: calc(15 * var(--vs-u));
+  height: auto;
+}
+
+/* Right packshot rail */
+#sec-vestra .vs-rail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#sec-vestra .vs-packshot {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#sec-vestra .vs-flyer {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+/* Pagination dashes */
+#sec-vestra .vs-dashes {
+  position: absolute;
+  left: calc(100% - 393 * var(--vs-u));
+  top: calc(50% + 190 * var(--vs-u));
+  display: flex;
+  gap: calc(5 * var(--vs-u));
+  z-index: 3;
+}
+
+#sec-vestra .vs-dash {
+  height: calc(2 * var(--vs-u));
+  width: calc(5 * var(--vs-u));
+  border-radius: 2px;
+  background: var(--vs-dash-idle);
+  transition:
+    width 0.35s cubic-bezier(.22, .61, .36, 1),
+    background-color 0.35s cubic-bezier(.22, .61, .36, 1);
+  cursor: pointer;
+}
+
+#sec-vestra .vs-dash.is-active {
+  width: calc(20 * var(--vs-u));
+  background: var(--vs-ink);
+}
+
+/* Right-edge indicator */
+#sec-vestra .vs-scroll-track {
+  position: absolute;
+  right: calc(17 * var(--vs-u));
+  top: calc(50% - 234 * var(--vs-u));
+  width: calc(3 * var(--vs-u));
+  height: calc(69 * var(--vs-u));
+  border-radius: 3px;
+  background: var(--vs-track);
+  overflow: hidden;
+  z-index: 3;
+}
+
+#sec-vestra .vs-scroll-bar {
+  width: 100%;
+  height: 50%;
+  background: var(--vs-ink);
+  border-radius: 3px;
+}
+
+/* Cart pill */
+#sec-vestra .vs-pill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(52 * var(--vs-u));
+  width: calc(474 * var(--vs-u));
+  height: calc(60 * var(--vs-u));
+  border-radius: calc(10 * var(--vs-u));
+  background: var(--vs-white);
+  box-shadow:
+    0 calc(6 * var(--vs-u)) calc(24 * var(--vs-u)) rgba(24, 34, 45, 0.08),
+    0 1px 2px rgba(24, 34, 45, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(10 * var(--vs-u)) 0 calc(12 * var(--vs-u));
+  z-index: 5;
+}
+
+#sec-vestra .vs-pill-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  transition: opacity 0.15s ease;
+}
+
+#sec-vestra .vs-pill-thumb {
+  width: calc(42 * var(--vs-u));
+  height: calc(42 * var(--vs-u));
+  border-radius: calc(4 * var(--vs-u));
+  background: #F4F6F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+#sec-vestra .vs-pill-meta {
+  margin-left: calc(15 * var(--vs-u));
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+#sec-vestra .vs-pill-name {
+  font-size: calc(13 * var(--vs-u));
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#sec-vestra .vs-pill-sub {
+  margin-top: calc(3 * var(--vs-u));
+  font-size: calc(11.5 * var(--vs-u));
+  color: var(--vs-muted);
+}
+
+#sec-vestra .vs-pill-price {
+  font-size: calc(14 * var(--vs-u));
+  margin-right: calc(25 * var(--vs-u));
+  flex-shrink: 0;
+}
+
+#sec-vestra .vs-pill-add {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(9 * var(--vs-u));
+  height: calc(40 * var(--vs-u));
+  padding: 0 calc(15 * var(--vs-u)) 0 calc(13 * var(--vs-u));
+  border-radius: calc(6 * var(--vs-u));
+  background: var(--vs-ink);
+  color: var(--vs-white);
+  font-size: calc(14 * var(--vs-u));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#sec-vestra .vs-pill-add svg {
+  width: calc(14 * var(--vs-u));
+  height: calc(14 * var(--vs-u));
+}
+
+#sec-vestra .vs-drag-hint {
+  position: absolute;
+  right: calc(44 * var(--vs-u));
+  bottom: calc(66 * var(--vs-u));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--vs-u));
+  font-size: calc(14.5 * var(--vs-u));
+  color: var(--vs-ink);
+  z-index: 3;
+}
+
+#sec-vestra .vs-drag-hint svg {
+  width: calc(15 * var(--vs-u));
+  height: auto;
+}
+
+/* Loading tile reveal grid */
+#sec-vestra .vs-tiles {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  pointer-events: none;
+}
+
+#sec-vestra .vs-tile {
+  background: var(--vs-nav);
+}
+
+#sec-vestra .vs-tile.is-hidden {
+  visibility: hidden;
+}
+
+/* Mobile (< 820px) */
+@media (max-width: 819px) {
+  #sec-vestra {
+    --vs-u: calc(100vw / 390);
+  }
+
+  #sec-vestra .vs-nav {
+    height: 52px;
+    padding: 0 16px;
+  }
+
+  #sec-vestra .vs-collections {
+    font-size: 14px;
+  }
+
+  #sec-vestra .vs-logo {
+    font-size: 19px;
+  }
+
+  #sec-vestra .vs-nav-icons {
+    gap: 20px;
+  }
+
+  #sec-vestra .vs-icon-btn {
+    width: 21px;
+    height: 21px;
+  }
+
+  #sec-vestra .vs-badge {
+    width: 15px;
+    height: 15px;
+  }
+
+  #sec-vestra .vs-copy {
+    left: 20px;
+    right: 20px;
+    top: 76px;
+  }
+
+  #sec-vestra .vs-eyebrow {
+    font-size: 10.5px;
+  }
+
+  #sec-vestra .vs-title-mask {
+    margin-top: 12px;
+  }
+
+  #sec-vestra .vs-title {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  #sec-vestra .vs-price-mask {
+    margin-top: 8px;
+  }
+
+  #sec-vestra .vs-price {
+    font-size: 19px;
+  }
+
+  #sec-vestra .vs-shop-btn {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+
+  #sec-vestra .vs-plates {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  #sec-vestra .vs-pill {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    width: auto;
+    height: 58px;
+    border-radius: 12px;
+  }
+
+  #sec-vestra .vs-pill-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  #sec-vestra .vs-pill-name {
+    font-size: 12px;
+  }
+
+  #sec-vestra .vs-pill-sub {
+    font-size: 11px;
+  }
+
+  #sec-vestra .vs-pill-price {
+    font-size: 13px;
+    margin-right: 12px;
+  }
+
+  #sec-vestra .vs-pill-add {
+    height: 40px;
+    padding: 0 13px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  #sec-vestra .vs-drag-hint,
+  #sec-vestra .vs-scroll-track {
+    display: none;
+  }
+
+  #sec-vestra .vs-dash {
+    height: 2px;
+    width: 5px;
+  }
+
+  #sec-vestra .vs-dash.is-active {
+    width: 18px;
+  }
+
+  #sec-vestra .vs-dashes {
+    gap: 4px;
+  }
+
+  #sec-vestra .vs-tiles {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+  }
+}
+
+@media (max-width: 819px) and (max-height: 519px) {
+  #sec-vestra .vs-copy {
+    top: 64px;
+  }
+
+  #sec-vestra .vs-title {
+    font-size: 28px;
+  }
+
+  #sec-vestra .vs-price {
+    font-size: 16px;
+  }
+
+  #sec-vestra .vs-shop-btn {
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sec-vestra .vs-tiles {
+    display: none;
+  }
+
+  #sec-vestra .vs-dash,
+  #sec-vestra .vs-pill-content,
+  #sec-vestra .vs-shop-btn {
+    transition: none !important;
+  }
+}
